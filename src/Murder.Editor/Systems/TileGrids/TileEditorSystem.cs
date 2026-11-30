@@ -486,7 +486,7 @@ namespace Murder.Editor.Systems
 
                     editor.EditorHook.AddEntityWithStage?.Invoke(
                         [
-                            new RoomComponent(defaultFloor),
+                            new RoomComponent(defaultFloor, RoomFlags.None),
                             new TileGridComponent(cursorGridPosition, 6, 6)
                         ],
                         /* group */ "Tileset entities",

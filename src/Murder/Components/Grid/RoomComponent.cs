@@ -1,6 +1,7 @@
 ﻿using Bang.Components;
 using Murder.Assets.Graphics;
 using Murder.Attributes;
+using System.Text.Json.Serialization;
 
 namespace Murder.Components
 {
@@ -23,6 +24,11 @@ namespace Murder.Components
 
         public RoomComponent() { }
 
-        public RoomComponent(Guid floor) { Floor = floor; }
+        [JsonConstructor]
+        public RoomComponent(Guid floor, RoomFlags flags) 
+        {
+            Floor = floor;
+            Flags = flags;
+        }
     }
 }
