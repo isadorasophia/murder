@@ -17,6 +17,7 @@ using Murder.Editor.Utilities;
 using Murder.Services;
 using Murder.Utilities;
 using System.Numerics;
+using System.Reflection.Emit;
 
 namespace Murder.Editor.Systems
 {
@@ -221,13 +222,17 @@ namespace Murder.Editor.Systems
                             {
                                 continue;
                             }
+
                             bool isFavorite = Architect.EditorSettings.FavoriteAssets.Contains(g);
+                            string label = (isFavorite ? " " : "") + name;
+
                             if (isFavorite)
                             {
                                 ImGui.PushStyleColor(ImGuiCol.Text, Game.Profile.Theme.Yellow);
                             }
 
-                            if (ImGuiHelpers.MenuItem((isFavorite ? " " : "") + name))
+                            float availableWidth = ImGui.GetContentRegionAvail().X;
+                            if (ImGuiHelpers.MenuItem(label))
                             {
                                 hook.Cursor = CursorStyle.Normal;
 
@@ -243,6 +248,8 @@ namespace Murder.Editor.Systems
                                 Architect.EditorSettings.LastPlayedGameMode = g;
                             }
 
+                            bool isHovered = ImGui.IsItemHovered();
+
                             if (isFavorite)
                             {
                                 Vector2 min = ImGui.GetItemRectMin();
@@ -253,6 +260,11 @@ namespace Murder.Editor.Systems
 
                                 ImGui.GetItemRectMax();
                                 ImGui.PopStyleColor();
+                            }
+
+                            if (isHovered && ImGui.CalcTextSize(label).X > availableWidth)
+                            {
+                                ImGuiHelpers.HelpTooltip(name);
                             }
                         }
                         ImGui.EndChild();
