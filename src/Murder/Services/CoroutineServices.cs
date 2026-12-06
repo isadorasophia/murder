@@ -158,4 +158,10 @@ public static class CoroutineServices
 
         coroutine.RemoveStateMachine();
     }
+
+    public static CoroutineContext RunCoroutineOnContext(this World world, IEnumerator<Wait> routine)
+    {
+        Coroutine coroutine = world.RunCoroutine(routine);
+        return new CoroutineContext(world, coroutine);
+    }
 }
