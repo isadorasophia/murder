@@ -208,6 +208,7 @@ public class FloorWithBatchOptimizationRenderSystem : IMurderRenderSystem, IExit
                                 1,
                                 0,
                                 Microsoft.Xna.Framework.Vector2.One,
+                                Microsoft.Xna.Framework.Vector2.Zero,
                                 ImageFlip.None,
                                 Color.White,
                                 Microsoft.Xna.Framework.Vector2.Zero,

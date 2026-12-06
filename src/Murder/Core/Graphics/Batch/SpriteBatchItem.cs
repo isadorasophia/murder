@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Murder.Core.Geometry;
 using Murder.Utilities;
 using System.Collections.Immutable;
+using System.Diagnostics.Metrics;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Vector3 = Microsoft.Xna.Framework.Vector3;
 
@@ -30,13 +31,14 @@ public class SpriteBatchItem
     /// <param name="sourceRectangle"></param>
     /// <param name="rotation"></param>
     /// <param name="scale"></param>
+    /// <param name="skew"></param>
     /// <param name="flip"></param>
     /// <param name="color"></param>
     /// <param name="origin">Origin coordinates 0 is top left, 1 is bottom right</param>
     /// <param name="colorBlend"></param>
     /// <param name="blendState"></param>
     /// <param name="layerDepth"></param>
-    public void Set(Texture2D texture, Vector2 position, Vector2 destinationSize, Rectangle? sourceRectangle, float rotation, Vector2 scale, ImageFlip flip, Color color, Vector2 origin, Vector3 colorBlend, MurderBlendState blendState, float layerDepth = 1f)
+    public void Set(Texture2D texture, Vector2 position, Vector2 destinationSize, Rectangle? sourceRectangle, float rotation, Vector2 scale, Vector2 skew, ImageFlip flip, Color color, Vector2 origin, Vector3 colorBlend, MurderBlendState blendState, float layerDepth = 1f)
     {
         Texture = texture;
         BlendState = blendState;
@@ -52,11 +54,18 @@ public class SpriteBatchItem
         {
             sourceRectangle = new Rectangle(0, 0, texture.Width, texture.Height);
         }
-
         Vector2 topLeft = -origin * scale,
                 topRight = (-origin + new Vector2(destinationSize.X, 0f)) * scale,
                 bottomRight = (-origin + destinationSize) * scale,
                 bottomLeft = (-origin + new Vector2(0f, destinationSize.Y)) * scale;
+
+        if (skew != Vector2.Zero)
+        {
+            topLeft = Skew(topLeft, skew);
+            topRight = Skew(topRight, skew);
+            bottomRight = Skew(bottomRight, skew);
+            bottomLeft = Skew(bottomLeft, skew);
+        }
 
         if (rotation != 0)
         {
@@ -119,6 +128,8 @@ public class SpriteBatchItem
             VertexData[0].TextureCoordinate = texCoord;
         }
     }
+    private static Vector2 Skew(Vector2 position, Vector2 skew) =>
+    new(position.X + position.Y * skew.X, position.Y + position.X * skew.Y);
     public void SetPolygon(Texture2D texture, System.Numerics.Vector2 position, ReadOnlySpan<System.Numerics.Vector2> vertices, DrawInfo drawInfo)
     {
         Texture = texture;

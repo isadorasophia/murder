@@ -210,6 +210,7 @@ internal class SpriteRenderDebugSystem : IMurderRenderSystem, IGuiSystem
             }
 
             Vector2 scale = e.TryGetScale()?.Scale ?? Vector2.One;
+            Vector2 skew = e.TryGetSkew()?.Skew ?? Vector2.Zero;
 
             // Cute tween effect when placing components, if any.
             float placedTime = e.TryGetComponent<PlacedInWorldComponent>()?.PlacedTime ?? 0;
@@ -275,6 +276,7 @@ internal class SpriteRenderDebugSystem : IMurderRenderSystem, IGuiSystem
                     Rotation = rotation,
                     Sort = ySort,
                     Scale = scale,
+                    Skew = skew,
                     Color = baseColor,
                     Outline = isSelected ? Color.White.FadeAlpha(0.65f) : null,
                     BlendState = blendState,
@@ -293,6 +295,7 @@ internal class SpriteRenderDebugSystem : IMurderRenderSystem, IGuiSystem
                 ImageFlip = flip,
                 Rotation = rotation,
                 Scale = scale,
+                Skew = skew,
                 Color = baseColor,
                 Outline = sprite?.HighlightStyle ?? OutlineStyle.None,
                 AnimInfo = animationInfo,

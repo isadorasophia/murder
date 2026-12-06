@@ -46,11 +46,12 @@ namespace Murder.Core.Graphics
         /// <summary>
         ///  Draws a partial image stored inside an atlas to the spritebatch.
         /// </summary>
-        public void Draw(Batch2D spriteBatch, Vector2 position, Rectangle clip, Color color, Vector2 scale, float rotation, Vector2 offset, ImageFlip imageFlip, Vector3 blend, MurderBlendState blendState, float sort)
+        public void Draw(Batch2D spriteBatch,
+            Vector2 position, Rectangle clip,
+            Color color, Vector2 scale, Vector2 skew, float rotation, Vector2 offset, ImageFlip imageFlip, Vector3 blend, MurderBlendState blendState, float sort)
         {
             bool flipH = imageFlip == ImageFlip.Horizontal || imageFlip == ImageFlip.Both;
             bool flipV = imageFlip == ImageFlip.Vertical || imageFlip == ImageFlip.Both;
-
 
             Vector2 rotationOffsetAdjustment = (new Vector2(
                 flipH ? Size.X * scale.X : 0,
@@ -73,6 +74,7 @@ namespace Murder.Core.Graphics
                     sourceRectangle: SourceRectangle,
                     rotation: rotation,
                     scale: scale.ToXnaVector2(),
+                    skew: skew.ToXnaVector2(),
                     flip: imageFlip,
                     color: color,
                     offset: finalOffset.ToXnaVector2(),
@@ -108,6 +110,7 @@ namespace Murder.Core.Graphics
                     sort,
                     rotation,
                     scale.ToXnaVector2(),
+                    skew.ToXnaVector2(),
                     imageFlip,
                     color,
                     finalOffset.ToXnaVector2(),
@@ -143,6 +146,7 @@ namespace Murder.Core.Graphics
                 depthLayer,
                 0,
                 Microsoft.Xna.Framework.Vector2.One,
+                Microsoft.Xna.Framework.Vector2.Zero,
                 ImageFlip.None,
                 color,
                 Microsoft.Xna.Framework.Vector2.Zero,

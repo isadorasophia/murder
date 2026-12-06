@@ -33,7 +33,7 @@ namespace Murder.Core.Graphics
         /// <summary>
         /// Draws a texture with a clipping area.
         /// </summary>
-        public void Draw(Batch2D batch2D, Vector2 position, Vector2 scale, Rectangle clip, Color color, ImageFlip flip, float sort, Microsoft.Xna.Framework.Vector3 blend)
+        public void Draw(Batch2D batch2D, Vector2 position, Vector2 scale, Vector2 skew, Rectangle clip, Color color, ImageFlip flip, float sort, Microsoft.Xna.Framework.Vector3 blend)
         {
             if (_atlasCoordinates.HasValue)
             {
@@ -43,6 +43,7 @@ namespace Murder.Core.Graphics
                     clip,
                     color,
                     scale,
+                    skew,
                     0,
                     Vector2.Zero,
                     flip,
@@ -63,6 +64,7 @@ namespace Murder.Core.Graphics
                     sort,
                     0,
                     scale.ToXnaVector2(),
+                    skew.ToXnaVector2(),
                     flip,
                     color,
                     Microsoft.Xna.Framework.Vector2.Zero,

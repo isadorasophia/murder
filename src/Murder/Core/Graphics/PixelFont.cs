@@ -459,28 +459,28 @@ public class PixelFontSize
                 {
                     if (currentShadow.HasValue)
                     {
-                        texture.Draw(spriteBatch, pos + new Point(-1, 2) * scale, scale, glyph, currentShadow.Value, ImageFlip.None, sort + 0.0002f, RenderServices.BLEND_NORMAL);
-                        texture.Draw(spriteBatch, pos + new Point(0, 2) * scale, scale, glyph, currentShadow.Value, ImageFlip.None, sort + 0.0002f, RenderServices.BLEND_NORMAL);
-                        texture.Draw(spriteBatch, pos + new Point(1, 2) * scale, scale, glyph, currentShadow.Value, ImageFlip.None, sort + 0.0002f, RenderServices.BLEND_NORMAL);
+                        texture.Draw(spriteBatch, pos + new Point(-1, 2) * scale, scale, Vector2.Zero, glyph, currentShadow.Value, ImageFlip.None, sort + 0.0002f, RenderServices.BLEND_NORMAL);
+                        texture.Draw(spriteBatch, pos + new Point(0, 2) * scale, scale, Vector2.Zero, glyph, currentShadow.Value, ImageFlip.None, sort + 0.0002f, RenderServices.BLEND_NORMAL);
+                        texture.Draw(spriteBatch, pos + new Point(1, 2) * scale, scale, Vector2.Zero, glyph, currentShadow.Value, ImageFlip.None, sort + 0.0002f, RenderServices.BLEND_NORMAL);
                     }
 
-                    texture.Draw(spriteBatch, pos + new Point(-1, -1) * scale, scale, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
-                    texture.Draw(spriteBatch, pos + new Point(0, -1) * scale, scale, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
-                    texture.Draw(spriteBatch, pos + new Point(1, -1) * scale, scale, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
-                    texture.Draw(spriteBatch, pos + new Point(-1, 0) * scale, scale, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
-                    texture.Draw(spriteBatch, pos + new Point(1, 0) * scale, scale, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
-                    texture.Draw(spriteBatch, pos + new Point(-1, 1) * scale, scale, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
-                    texture.Draw(spriteBatch, pos + new Point(0, 1) * scale, scale, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
-                    texture.Draw(spriteBatch, pos + new Point(1, 1) * scale, scale, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(-1, -1) * scale, scale, Vector2.Zero, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(0, -1) * scale, scale, Vector2.Zero, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(1, -1) * scale, scale, Vector2.Zero, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(-1, 0) * scale, scale, Vector2.Zero, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(1, 0) * scale, scale, Vector2.Zero, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(-1, 1) * scale, scale, Vector2.Zero, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(0, 1) * scale, scale, Vector2.Zero, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(1, 1) * scale, scale, Vector2.Zero, glyph, currentOutline.Value, ImageFlip.None, sort + 0.0001f, RenderServices.BLEND_NORMAL);
                 }
                 else if (currentShadow.HasValue)
                 {
                     // Use 0.001f as the sort so draw the shadow under the font.
-                    texture.Draw(spriteBatch, pos + new Point(0, 1), Vector2.One * scale, glyph, currentShadow.Value, ImageFlip.None, sort + 0.002f, RenderServices.BLEND_NORMAL);
+                    texture.Draw(spriteBatch, pos + new Point(0, 1), Vector2.One * scale, Vector2.Zero, glyph, currentShadow.Value, ImageFlip.None, sort + 0.002f, RenderServices.BLEND_NORMAL);
                 }
 
                 // draw normal character
-                texture.Draw(spriteBatch, pos, Vector2.One * scale, glyph, currentColor, ImageFlip.None, sort, RenderServices.BLEND_NORMAL);
+                texture.Draw(spriteBatch, pos, Vector2.One * scale, Vector2.Zero, glyph, currentColor, ImageFlip.None, sort, RenderServices.BLEND_NORMAL);
 
                 offset.X += c.XAdvance * scale.X;
                 currentWidth += c.XAdvance * scale.X;

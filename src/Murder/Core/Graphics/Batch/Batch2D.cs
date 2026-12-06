@@ -144,6 +144,7 @@ public class Batch2D
     /// <param name="sourceRectangle">The area of the original image to draw.</param>
     /// <param name="rotation">Rotation of the image, from the origin point, in radians.</param>
     /// <param name="scale">The scale applied to the image from the origin point. 1 is the actual scale.</param>
+    /// <param name="skew">The skew effect applied to the image from the origin point. 0 is the default .</param>
     /// <param name="flip">If the image should be flipped horizontally, vertically, both or neither.</param>
     /// <param name="color">The color tint (or fill) to be applied to the image. The alpha is also applied to the image for transparency.</param>
     /// <param name="offset">The origin point for scaling and rotating. In pixels, before scaling.</param>
@@ -159,6 +160,7 @@ public class Batch2D
         float sort,
         float rotation,
         Vector2 scale,
+        Vector2 skew,
         ImageFlip flip,
         XnaColor color,
         Vector2 offset,
@@ -175,7 +177,7 @@ public class Batch2D
 #endif
 
         ref SpriteBatchItem batchItem = ref GetBatchItem();
-        batchItem.Set(texture, position, targetSize, sourceRectangle, rotation, scale, flip, color, offset, blendStyle, blendState, sort);
+        batchItem.Set(texture, position, targetSize, sourceRectangle, rotation, scale, skew, flip, color, offset, blendStyle, blendState, sort);
 
         if (BatchMode == BatchMode.Immediate)
         {

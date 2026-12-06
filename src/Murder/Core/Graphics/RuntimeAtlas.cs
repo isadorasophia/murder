@@ -162,6 +162,7 @@ public class RuntimeAtlas : IDisposable
             drawInfo.Sort,
             drawInfo.Rotation,
             drawInfo.Scale.ToXnaVector2(),
+            drawInfo.Skew.ToXnaVector2(),
             drawInfo.ImageFlip,
             drawInfo.Color,
             drawInfo.Origin.ToXnaVector2(),

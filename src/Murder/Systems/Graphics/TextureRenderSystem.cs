@@ -36,6 +36,7 @@ public class TextureRenderSystem : IMurderRenderSystem, IReactiveSystem, IExitSy
                 0,
                 0,
                 Microsoft.Xna.Framework.Vector2.One,
+                Microsoft.Xna.Framework.Vector2.Zero,
                 ImageFlip.None,
                 Color.White * alpha,
                 Microsoft.Xna.Framework.Vector2.Zero,

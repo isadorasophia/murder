@@ -161,7 +161,8 @@ namespace Murder.Systems.Graphics
                     ForceFrame = forceFrame
                 };
 
-                var scale = e.TryGetScale()?.Scale ?? Vector2.One;
+                Vector2 scale = e.TryGetScale()?.Scale ?? Vector2.One;
+                Vector2 skew = e.TryGetSkew()?.Skew ?? Vector2.Zero;
 
                 Rectangle clip = Rectangle.Empty;
                 if (e.TryGetSpriteClippingRect() is SpriteClippingRectComponent spriteClippingRect)
@@ -201,6 +202,7 @@ namespace Murder.Systems.Graphics
                         flip,
                         rotation,
                         scale,
+                        skew,
                         color,
                         blend.ToVector3(),
                         ySort);
@@ -218,6 +220,7 @@ namespace Murder.Systems.Graphics
                             ImageFlip = flip,
                             Rotation = rotation,
                             Scale = scale,
+                            Skew = skew,
                             Color = color,
                             BlendMode = blend,
                             BlendState = blendState,

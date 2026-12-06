@@ -3,16 +3,17 @@ using Bang.Entities;
 using Bang.Systems;
 using Microsoft.Xna.Framework.Graphics;
 using Murder.Assets.Graphics;
+using Murder.Attributes;
 using Murder.Components;
+using Murder.Core;
 using Murder.Core.Geometry;
 using Murder.Core.Graphics;
 using Murder.Core.Particles;
-using Murder.Attributes;
+using Murder.Diagnostics;
 using Murder.Services;
 using Murder.Utilities;
 using System.Diagnostics;
 using System.Numerics;
-using Murder.Diagnostics;
 
 namespace Murder.Systems
 {
@@ -138,7 +139,7 @@ namespace Murder.Systems
                         case ParticleTextureKind.Asset:
                             Debug.Assert(asset is not null && animationId is not null);
 
-                            RenderServices.DrawSprite(
+                            DrawSprite(
                                 batch,
                                 particle.Position,
                                 Rectangle.Empty,
@@ -170,6 +171,7 @@ namespace Murder.Systems
                                     ySort,
                                     rotation,
                                     scale.ToXnaVector2(),
+                                    Microsoft.Xna.Framework.Vector2.Zero,
                                     ImageFlip.None,
                                     color,
                                     Vector2Helper.Center.ToXnaVector2() * simpleTexture.Bounds.XnaSize(),
@@ -191,5 +193,80 @@ namespace Murder.Systems
                 }
             }
         }
+
+        /// <summary>
+        /// The Renders a sprite on the screen. This is the most basic rendering method with all parameters exposed, avoid using this if possible.
+        /// </summary>
+        /// <param name="spriteBatch">Sprite batch.</param>
+        /// <param name="pos">Position in the render.</param>
+        /// <param name="clip">Clipping rectangle. Rectangle.Empty for the whole sprite</param>
+        /// <param name="animationId">Animation string id.</param>
+        /// <param name="asset">Sprite asset.</param>
+        /// <param name="animationStartedTime">When the animation started.</param>
+        /// <param name="animationDuration">The total duration of the animation. Use -1 to use the duration from the aseprite file.</param>
+        /// <param name="animationLoop">If the animation should loop or if it's clamped.</param>
+        /// <param name="origin">Offset from <paramref name="pos"/>. From 0 to 1.</param>
+        /// <param name="imageFlip">Whether the image is flipped.</param>
+        /// <param name="rotation">Rotation of the image, in radians.</param>
+        /// <param name="scale">Scale applied to the sprite.</param>
+        /// <param name="color">Color.</param>
+        /// <param name="blend">Blend.</param>
+        /// <param name="blendState">Blend state type.</param>
+        /// <param name="sort">Sort layer. 0 is in front, 1 is behind</param>
+        /// <param name="currentTime">Current time of the game used to render this sprite.</param>
+        /// <returns>If the animation is complete or not</returns>
+        public static FrameInfo DrawSprite(
+            Batch2D spriteBatch,
+            Vector2 pos,
+            Rectangle clip,
+            string animationId,
+            SpriteAsset asset,
+            float animationStartedTime,
+            float animationDuration,
+            bool animationLoop,
+            Vector2 origin,
+            ImageFlip imageFlip,
+            float rotation,
+            Vector2 scale,
+            Color color,
+            Microsoft.Xna.Framework.Vector3 blend,
+            MurderBlendState blendState,
+            float sort,
+            float currentTime)
+        {
+            if (animationId == null || !asset.Animations.TryGetValue(animationId, out var animation))
+            {
+                GameLogger.Log($"Couldn't find animation {animationId} for {asset.Guid}.");
+                return FrameInfo.Fail;
+            }
+
+            float time = currentTime - animationStartedTime;
+
+            var frameInfo = animation.Evaluate(time, animationLoop, animationDuration) with
+            {
+                Animation = animation
+            };
+
+            var image = asset.GetFrame(frameInfo.Frame);
+            Vector2 offset = (asset.Origin + origin * image.Size).Round();
+            Vector2 position = pos.Round();
+
+            image.Draw(
+                spriteBatch: spriteBatch,
+                position: position,
+                clip: clip,
+                color: color,
+                offset: offset,
+                scale: scale,
+                skew: Vector2.Zero,
+                rotation: rotation,
+                imageFlip: imageFlip,
+                blend: blend,
+                blendState: blendState,
+                sort: sort);
+
+            return frameInfo;
+        }
+
     }
 }

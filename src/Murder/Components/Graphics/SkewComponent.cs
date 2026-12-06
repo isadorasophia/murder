@@ -1,0 +1,16 @@
+﻿using Bang.Components;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Numerics;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Murder.Components.Graphics;
+
+public readonly struct SkewComponent : IComponent
+{
+    [Range(-1, 1)]
+    public readonly Vector2 Skew;
+}

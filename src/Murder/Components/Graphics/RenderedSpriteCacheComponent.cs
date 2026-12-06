@@ -16,6 +16,7 @@ namespace Murder.Components.Graphics
         public Animation CurrentAnimation => Ref.Cache.CurrentAnimation;
         public Vector2 RenderPosition => Ref.Cache.RenderPosition;
         public Vector2 Scale => Ref.Cache.Scale;
+        public Vector2 Skew => Ref.Cache.Scale;
         public Vector2 Offset => Ref.Cache.Offset;
         public float Rotation => Ref.Cache.Rotation;
         public Guid RenderedSprite => Ref.Cache.RenderedSprite;
@@ -58,6 +59,7 @@ namespace Murder.Components.Graphics
         public Animation CurrentAnimation { get; init; }
         public Vector2 RenderPosition { get; init; }
         public Vector2 Scale { get; init; }
+        public Vector2 Skew { get; init; }
         public Vector2 Offset { get; init; }
         public float Rotation { get; init; }
         public Guid RenderedSprite { get; init; }

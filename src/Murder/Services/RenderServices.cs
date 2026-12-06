@@ -196,7 +196,7 @@ public static partial class RenderServices
                     batch,
                     new Vector2(x + cutLeft, y + cutTop),
                     new Rectangle(cutLeft, cutTop, width, height),
-                    Color.White, Vector2.One, 0, Vector2.Zero, ImageFlip.None,
+                    Color.White, Vector2.One, Vector2.Zero, 0, Vector2.Zero, ImageFlip.None,
                     RenderServices.BLEND_NORMAL, MurderBlendState.AlphaBlend, sort);
             }
         }
@@ -220,83 +220,11 @@ public static partial class RenderServices
             for (int y = startY; y < areaBottom; y += texHeight)
             {
                 Vector2 excess = new(MathF.Max(0, x + texture.Size.X - area.Right), MathF.Max(0, y + texture.Size.Y - area.Bottom));
-                texture.Draw(batch, new Vector2(x, y), new Rectangle(Vector2.Zero, texture.Size - excess), Color.White, Vector2.One, 0, Vector2.Zero, ImageFlip.None, RenderServices.BLEND_NORMAL, MurderBlendState.AlphaBlend, sort);
+                texture.Draw(batch, new Vector2(x, y), new Rectangle(Vector2.Zero, texture.Size - excess), Color.White, Vector2.One, Vector2.Zero, 0, Vector2.Zero, ImageFlip.None, RenderServices.BLEND_NORMAL, MurderBlendState.AlphaBlend, sort);
             }
         }
     }
 
-    /// <summary>
-    /// The Renders a sprite on the screen. This is the most basic rendering method with all parameters exposed, avoid using this if possible.
-    /// </summary>
-    /// <param name="spriteBatch">Sprite batch.</param>
-    /// <param name="pos">Position in the render.</param>
-    /// <param name="clip">Clipping rectangle. Rectangle.Empty for the whole sprite</param>
-    /// <param name="animationId">Animation string id.</param>
-    /// <param name="asset">Sprite asset.</param>
-    /// <param name="animationStartedTime">When the animation started.</param>
-    /// <param name="animationDuration">The total duration of the animation. Use -1 to use the duration from the aseprite file.</param>
-    /// <param name="animationLoop">If the animation should loop or if it's clamped.</param>
-    /// <param name="origin">Offset from <paramref name="pos"/>. From 0 to 1.</param>
-    /// <param name="imageFlip">Whether the image is flipped.</param>
-    /// <param name="rotation">Rotation of the image, in radians.</param>
-    /// <param name="scale">Scale applied to the sprite.</param>
-    /// <param name="color">Color.</param>
-    /// <param name="blend">Blend.</param>
-    /// <param name="blendState">Blend state type.</param>
-    /// <param name="sort">Sort layer. 0 is in front, 1 is behind</param>
-    /// <param name="currentTime">Current time of the game used to render this sprite.</param>
-    /// <returns>If the animation is complete or not</returns>
-    public static FrameInfo DrawSprite(
-        Batch2D spriteBatch,
-        Vector2 pos,
-        Rectangle clip,
-        string animationId,
-        SpriteAsset asset,
-        float animationStartedTime,
-        float animationDuration,
-        bool animationLoop,
-        Vector2 origin,
-        ImageFlip imageFlip,
-        float rotation,
-        Vector2 scale,
-        Color color,
-        Vector3 blend,
-        MurderBlendState blendState,
-        float sort,
-        float currentTime)
-    {
-        if (animationId == null || !asset.Animations.TryGetValue(animationId, out var animation))
-        {
-            GameLogger.Log($"Couldn't find animation {animationId} for {asset.Guid}.");
-            return FrameInfo.Fail;
-        }
-
-        float time = currentTime - animationStartedTime;
-
-        var frameInfo = animation.Evaluate(time, animationLoop, animationDuration) with
-        {
-            Animation = animation
-        };
-
-        var image = asset.GetFrame(frameInfo.Frame);
-        Vector2 offset = (asset.Origin + origin * image.Size).Round();
-        Vector2 position = pos.Round();
-
-        image.Draw(
-            spriteBatch: spriteBatch,
-            position: position,
-            clip: clip,
-            color: color,
-            offset: offset,
-            scale: scale,
-            rotation: rotation,
-            imageFlip: imageFlip,
-            blend: blend,
-            blendState: blendState,
-            sort: sort);
-
-        return frameInfo;
-    }
 
     public static FrameInfo DrawSprite(
         Batch2D spriteBatch,
@@ -309,6 +237,7 @@ public static partial class RenderServices
         ImageFlip imageFlip,
         float rotation,
         Vector2 scale,
+        Vector2 skew,
         Color color,
         Vector3 blend,
         float sort)
@@ -319,7 +248,7 @@ public static partial class RenderServices
             return FrameInfo.Fail;
         }
 
-        return DrawSprite(spriteBatch, pos, clip, animation, asset, frame, origin, imageFlip, rotation, scale, color, blend, sort);
+        return DrawSprite(spriteBatch, pos, clip, animation, asset, frame, origin, imageFlip, rotation, scale, skew, color, blend, sort);
     }
 
     public static FrameInfo DrawSprite(
@@ -333,6 +262,7 @@ public static partial class RenderServices
         ImageFlip imageFlip,
         float rotation,
         Vector2 scale,
+        Vector2 skew,
         Color color,
         Vector3 blend,
         float sort)
@@ -354,6 +284,7 @@ public static partial class RenderServices
             color: color,
             offset: offset,
             scale: scale,
+            skew: skew,
             rotation: rotation,
             imageFlip: imageFlip,
             blend: blend,
@@ -499,6 +430,7 @@ public static partial class RenderServices
                 sort,
                 drawInfo.Rotation,
                 drawInfo.Scale.ToXnaVector2(),
+                drawInfo.Skew.ToXnaVector2(),
                 drawInfo.ImageFlip,
                 color,
                 drawInfo.Origin.ToXnaVector2() * texture.Bounds.Size(),
@@ -674,6 +606,7 @@ public static partial class RenderServices
                 color: color,
                 offset: offset,
                 scale: drawInfo.Scale,
+                skew: drawInfo.Skew,
                 rotation: drawInfo.Rotation,
                 imageFlip: drawInfo.ImageFlip,
                 blend: wash ? BLEND_WASH : drawInfo.GetBlendMode(),
@@ -752,6 +685,7 @@ public static partial class RenderServices
                 color: color,
                 offset: offset,
                 scale: drawInfo.Scale,
+                skew: drawInfo.Skew,
                 rotation: drawInfo.Rotation,
                 imageFlip: drawInfo.ImageFlip,
                 blend: wash ? BLEND_WASH : drawInfo.GetBlendMode(),
@@ -900,6 +834,7 @@ public static partial class RenderServices
             sort: drawInfo.Sort,
             rotation: drawInfo.Rotation,
             scale: rectangle.Size.ToXnaVector2(),
+            skew: Microsoft.Xna.Framework.Vector2.Zero,
             flip: ImageFlip.None,
             color: drawInfo.Color,
             offset: Microsoft.Xna.Framework.Vector2.Zero,
@@ -918,6 +853,7 @@ public static partial class RenderServices
             sort: sorting,
             rotation: 0,
             scale: rectangle.Size.ToXnaVector2(),
+            skew: Microsoft.Xna.Framework.Vector2.Zero,
             flip: ImageFlip.None,
             color: color,
             offset: Microsoft.Xna.Framework.Vector2.Zero,
@@ -995,6 +931,7 @@ public static partial class RenderServices
                          sort,
                          angle,
                          new Microsoft.Xna.Framework.Vector2(length + 0.75f, thickness),
+                         Microsoft.Xna.Framework.Vector2.Zero,
                          ImageFlip.None,
                          color,
                          new Microsoft.Xna.Framework.Vector2(0, 0.5f),
@@ -1014,6 +951,7 @@ public static partial class RenderServices
                          sort,
                          angle,
                          new Microsoft.Xna.Framework.Vector2(length, thickness),
+                         Microsoft.Xna.Framework.Vector2.Zero,
                          ImageFlip.None,
                          color,
                          new Microsoft.Xna.Framework.Vector2(0, 0.5f),
