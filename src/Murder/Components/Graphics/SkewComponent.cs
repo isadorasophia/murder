@@ -13,4 +13,9 @@ public readonly struct SkewComponent : IComponent
 {
     [Range(-1, 1)]
     public readonly Vector2 Skew;
+
+    public SkewComponent(float x, float y)
+    {
+        Skew = new Vector2(x, y);
+    }
 }
