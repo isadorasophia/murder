@@ -1,11 +1,12 @@
-﻿using Bang.Contexts;
-using Murder.Core.Graphics;
+﻿using Bang.Components;
+using Bang.Contexts;
 using Bang.Entities;
 using Bang.Systems;
-using Bang.Components;
 using Murder.Components;
-using Murder.Utilities;
+using Murder.Core.Graphics;
 using Murder.Diagnostics;
+using Murder.Utilities;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Murder.Systems
 {
@@ -26,6 +27,12 @@ namespace Murder.Systems
                     float rate = 1 - MathF.Abs(1 - time * 2);
                     float easedRate = Ease.Evaluate(rate, ease);
                     e.SetScale(Vector2Helper.Squish(easedRate * squish.Amount));
+
+                    if (squish.Skew.HasValue())
+                    {
+                        float skewAmount = MathF.Sin(easedRate * MathF.PI);
+                        e.SetSkew(squish.Skew.X * skewAmount, squish.Skew.Y * skewAmount);
+                    }
                 }
                 else if (squish.EaseOut is EaseKind easeOut)
                 {
@@ -33,7 +40,13 @@ namespace Murder.Systems
                     float easedRate = Ease.Evaluate(rate, easeOut);
                     e.SetScale(Vector2Helper.Squish(easedRate * squish.Amount));
 
+                    if (squish.Skew.HasValue())
+                    {
+                        float skewAmount = MathF.Sin(easedRate * 2 * MathF.PI);
+                        e.SetSkew(squish.Skew.X * skewAmount, squish.Skew.Y * skewAmount);
+                    }
                 }
+
 
 
                 if (time >= 1)

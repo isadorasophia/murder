@@ -5,6 +5,7 @@ using Murder.Utilities.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -18,6 +19,9 @@ public readonly struct SquishComponent : IComponent
     public readonly float Start;
     public readonly float Duration;
     public readonly float Amount;
+
+    public readonly Vector2 Skew { get; init; }
+    public readonly Vector2 SkewOffset { get; init; }
     public readonly bool ScaledTime { get; init; } = true;
 
     public SquishComponent(EaseKind easeOut, float start, float duration, float amount)
