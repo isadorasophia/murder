@@ -107,9 +107,14 @@ internal static class LocalizationExporter
                     continue;
                 }
 
+                string speakerName = "No speaker";
                 LocalizedStringData? referenceData = reference.TryGetResource(data.Value.Guid);
 
-                string speakerName = Game.Data.TryGetAsset<SpeakerAsset>(localizedDialogueData.Speaker)?.SpeakerName ?? "No speaker";
+                if (localizedDialogueData.Speaker is not null &&
+                    Game.Data.TryGetAsset<SpeakerAsset>(localizedDialogueData.Speaker.Value)?.SpeakerName is string dialogueSpeakerName)
+                {
+                    speakerName = dialogueSpeakerName;
+                }
 
                 builder.AppendLine(
                     $"{data.Value.Guid},\"{speakerName}\",\"{Escape(referenceData?.String)}\",\"{Escape(data.Value.String)}\",\"{data.Value.Notes}\"");

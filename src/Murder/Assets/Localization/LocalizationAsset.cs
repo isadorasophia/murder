@@ -290,9 +290,9 @@ public readonly struct LocalizedDialogueData
     /// <summary>
     /// Guid for the speaker.
     /// </summary>
-    public readonly Guid Speaker;
+    public readonly Guid? Speaker;
 
-    public LocalizedDialogueData(Guid speaker, Guid guid) => (Guid, Speaker) = (guid, speaker);
+    public LocalizedDialogueData(Guid? speaker, Guid guid) => (Guid, Speaker) = (guid, speaker);
 
     public override int GetHashCode()
     {

@@ -30,7 +30,7 @@ public enum LineInfoProperties
 
 public readonly struct LineInfo
 {
-    public readonly Guid Speaker { get; init; } = Guid.Empty;
+    public readonly Guid? Speaker { get; init; } = null;
     public readonly string? Portrait { get; init; } = null;
 
     public string? Event { get; init; } = null;
@@ -55,9 +55,10 @@ public readonly struct LineInfo
 
     public LineInfo() { }
 
-    public bool Empty => Speaker == Guid.Empty && Portrait is null && Event is null && Component is null && 
+    public bool Empty => (Speaker is null || Speaker == Guid.Empty) && Portrait is null && Event is null && Component is null && 
         ActionBeforeLine is null && Flags == LineInfoProperties.None;
 }
+
 public readonly struct DialogueLineInfo
 {
     public readonly DialogueId Id = new();

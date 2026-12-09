@@ -104,7 +104,7 @@ namespace Murder.Editor.Data
             return result;
         }
 
-        private LocalizedString? TryGetLocalizedString(Guid speaker, string? text)
+        private LocalizedString? TryGetLocalizedString(Guid? speaker, string? text)
         {
             if (text is null)
             {
