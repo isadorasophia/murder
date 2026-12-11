@@ -265,20 +265,9 @@ public static class EntityServices
         return false;
     }
 
-    public static bool PlaySpriteAnimationNext(this Entity entity, params string[] animations)
+    public static bool PlaySpriteAnimationNext(this Entity entity, params string[] nextAnimations)
     {
-        if (entity.TryGetSprite() is SpriteComponent aseprite)
-        {
-            SpriteComponent result = aseprite.PlayAfter(animations);
-            entity.SetSprite(result);
-
-            entity.RemoveAnimationComplete();
-            entity.RemoveAnimationCompleteMessage();
-
-            return true;
-        }
-
-        return false;
+        return PlaySpriteAnimationNext(entity, animations: [..nextAnimations]) is not null;
     }
 
     public static SpriteComponent? PlaySpriteAnimationNext(this Entity entity, ImmutableArray<string> animations)
