@@ -2,8 +2,10 @@
 using Bang.Entities;
 using Bang.Systems;
 using Murder.Components;
+using Murder.Core;
 using Murder.Services;
 using Murder.Utilities;
+using System.Numerics;
 
 namespace Murder.Systems
 {
@@ -27,18 +29,29 @@ namespace Murder.Systems
 
             foreach (Entity e in context.World.GetEntitiesWith(typeof(SpriteComponent)))
             {
-                RenderServices.MessageCompleteAnimations(e);
-                
-                // some cutscenes depend on this to proceed
-                e.SendAnimationEventMessage(string.Empty);
+                Complete(e);
             }
 
             foreach (Entity e in context.World.GetEntitiesWith(typeof(AgentSpriteComponent)))
             {
-                RenderServices.MessageCompleteAnimations(e);
+                Complete(e);
+            }
+        }
 
-                // some cutscenes depend on this to proceed
-                e.SendAnimationEventMessage(string.Empty);
+        private void Complete(Entity e)
+        {
+            RenderServices.MessageCompleteAnimations(e);
+
+            // some cutscenes depend on this to proceed
+            e.SendAnimationEventMessage(string.Empty);
+
+            if (e.TryGetAnimationOverload() is AnimationOverloadComponent overload)
+            {
+                RenderServices.CompleteAnimationOverload(e, overload, frameInfo: null, speedOverload: null);
+            }
+            else if (e.TryGetSprite() is SpriteComponent sprite)
+            {
+                RenderServices.DealWithCompleteAnimations(e, sprite);
             }
         }
     }

@@ -5,6 +5,7 @@ using Bang.StateMachines;
 using Murder.Assets;
 using Murder.Assets.Graphics;
 using Murder.Components;
+using Murder.Components.Agents;
 using Murder.Core;
 using Murder.Core.Geometry;
 using Murder.Core.Graphics;
@@ -267,7 +268,7 @@ public static class EntityServices
 
     public static bool PlaySpriteAnimationNext(this Entity entity, params string[] nextAnimations)
     {
-        return PlaySpriteAnimationNext(entity, animations: [..nextAnimations]) is not null;
+        return PlaySpriteAnimationNext(entity, animations: [.. nextAnimations]) is not null;
     }
 
     public static SpriteComponent? PlaySpriteAnimationNext(this Entity entity, ImmutableArray<string> animations)
@@ -843,6 +844,38 @@ public static class EntityServices
             default:
                 return null;
         }
+    }
+
+    public static float GetDefaultSpeed(Entity e)
+    {
+        if (e.TryGetAgent() is not AgentComponent agent)
+        {
+            return 0;
+        }
+
+        float multiplier = 1f;
+        if (e.TryGetAgentSpeedMultiplier() is AgentSpeedMultiplierComponent speedMultiplier)
+        {
+            for (int i = 0; i < speedMultiplier.SpeedMultiplier.Length; i++)
+            {
+                multiplier *= speedMultiplier.SpeedMultiplier[i];
+            }
+        }
+
+        float speed = agent.Speed;
+
+        if (e.TryGetOverrideAgentSpeed() is OverrideAgentSpeedComponent speedOverride)
+        {
+            speed = speedOverride.MaxSpeed;
+
+            if (!speedOverride.AllowAgentSpeedMultipliers)
+            {
+                // reset any multipliers up to this point.
+                multiplier = 1;
+            }
+        }
+
+        return speed * multiplier;
     }
 }
 
