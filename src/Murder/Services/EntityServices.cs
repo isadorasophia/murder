@@ -60,19 +60,26 @@ public static class EntityServices
 
     public static bool TurnFaceTowards(this Entity entity, Direction targetDirection, float duration)
     {
+        return TurnFaceTowardsAfter(entity, targetDirection, duration, delay: 0);
+    }
+
+    public static bool TurnFaceTowardsAfter(this Entity entity, Direction targetDirection, float duration, float delay)
+    {
         Direction currentFacing = entity.TryGetFacing()?.Direction ?? Direction.Up;
         if (currentFacing == targetDirection)
         {
             return false;
         }
 
-        if (duration == 0)
+        if (duration == 0 && delay == 0)
         {
             entity.SetFacing(targetDirection);
             return true;
         }
 
-        entity.SetFacingTurn(Game.Now, Game.Now + duration, currentFacing, targetDirection);
+        float startTime = Game.Now + delay;
+        entity.SetFacingTurn(startTime, startTime + duration, currentFacing, targetDirection);
+
         return true;
     }
 

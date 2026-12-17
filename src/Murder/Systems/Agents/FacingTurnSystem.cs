@@ -15,6 +15,10 @@ internal class FacingTurnSystem : IUpdateSystem
         foreach (var e in context.Entities)
         {
             FacingTurnComponent facingTurn = e.GetFacingTurn();
+            if (Game.Now < facingTurn.StartTurnTime)
+            {
+                continue;
+            }
 
             float duration = facingTurn.EndTurnTime - facingTurn.StartTurnTime;
             float delta = Calculator.ClampTime(Game.Now - facingTurn.StartTurnTime, duration);
