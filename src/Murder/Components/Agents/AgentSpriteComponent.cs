@@ -17,8 +17,8 @@ namespace Murder.Components
 
         public readonly int YSortOffset { get; init; } = 0;
 
-        public readonly string IdlePrefix = "idle";
-        public readonly string WalkPrefix = "walk";
+        public readonly string IdlePrefix { get; init; } = "idle";
+        public readonly string WalkPrefix { get; init; } = "walk";
 
         public AgentSpriteComponent()
         {
