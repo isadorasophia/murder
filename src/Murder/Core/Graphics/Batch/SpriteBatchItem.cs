@@ -32,13 +32,14 @@ public class SpriteBatchItem
     /// <param name="rotation"></param>
     /// <param name="scale"></param>
     /// <param name="skew"></param>
+    /// <param name="taper"></param>
     /// <param name="flip"></param>
     /// <param name="color"></param>
     /// <param name="origin">Origin coordinates 0 is top left, 1 is bottom right</param>
     /// <param name="colorBlend"></param>
     /// <param name="blendState"></param>
     /// <param name="layerDepth"></param>
-    public void Set(Texture2D texture, Vector2 position, Vector2 destinationSize, Rectangle? sourceRectangle, float rotation, Vector2 scale, Vector2 skew, ImageFlip flip, Color color, Vector2 origin, Vector3 colorBlend, MurderBlendState blendState, float layerDepth = 1f)
+    public void Set(Texture2D texture, Vector2 position, Vector2 destinationSize, Rectangle? sourceRectangle, float rotation, Vector2 scale, Vector2 skew, Vector2 taper, ImageFlip flip, Color color, Vector2 origin, Vector3 colorBlend, MurderBlendState blendState, float layerDepth = 1f)
     {
         Texture = texture;
         BlendState = blendState;
@@ -64,7 +65,17 @@ public class SpriteBatchItem
             topLeft = Skew(topLeft, skew);
             topRight = Skew(topRight, skew);
             bottomRight = Skew(bottomRight, skew);
-            bottomLeft = Skew(bottomLeft, skew);
+            bottomLeft = Skew(bottomLeft, skew);    
+        }
+
+        if (taper != Vector2.Zero)
+        {
+            Vector2 offset = destinationSize * scale * taper * 0.5f;
+
+            topLeft -= offset;
+            topRight += offset;
+            bottomRight -= offset;
+            bottomLeft += offset;
         }
 
         if (rotation != 0)

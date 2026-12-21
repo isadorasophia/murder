@@ -166,6 +166,24 @@ public class Batch2D
         Vector2 offset,
         Vector3 blendStyle,
         MurderBlendState blendState
+        ) =>
+        Draw(texture, position, targetSize, sourceRectangle, sort, rotation, scale, skew, Vector2.Zero, flip, color, offset, blendStyle, blendState);
+
+    public void Draw(
+        Texture2D texture,
+        Vector2 position,
+        Vector2 targetSize,
+        Rectangle sourceRectangle,
+        float sort,
+        float rotation,
+        Vector2 scale,
+        Vector2 skew,
+        Vector2 taper,
+        ImageFlip flip,
+        XnaColor color,
+        Vector2 offset,
+        Vector3 blendStyle,
+        MurderBlendState blendState
         )
     {
 #if DEBUG
@@ -177,7 +195,7 @@ public class Batch2D
 #endif
 
         ref SpriteBatchItem batchItem = ref GetBatchItem();
-        batchItem.Set(texture, position, targetSize, sourceRectangle, rotation, scale, skew, flip, color, offset, blendStyle, blendState, sort);
+        batchItem.Set(texture, position, targetSize, sourceRectangle, rotation, scale, skew, taper, flip, color, offset, blendStyle, blendState, sort);
 
         if (BatchMode == BatchMode.Immediate)
         {

@@ -69,6 +69,7 @@ public readonly struct DrawInfo
     public Rectangle Clip { get; init; } = Rectangle.Empty;
 
     public Vector2 Skew { get; init; } = Vector2.Zero;
+    public Vector2 Taper { get; init; } = Vector2.Zero;
     /// <summary>
     /// Whether this should bypass localization fonts.
     /// </summary>

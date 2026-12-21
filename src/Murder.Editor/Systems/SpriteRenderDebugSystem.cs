@@ -51,8 +51,6 @@ internal class SpriteRenderDebugSystem : IMurderRenderSystem, IGuiSystem
 
         bool previewMode = Game.Input.Down(Keys.Space);
 
-
-
         bool showHandles = !previewMode &&
             (hook.EditorMode == EditorHook.EditorModes.EditMode && hook.StageSettings.HasFlag(Assets.StageSetting.ShowSprite));
 
@@ -211,6 +209,7 @@ internal class SpriteRenderDebugSystem : IMurderRenderSystem, IGuiSystem
 
             Vector2 scale = e.TryGetScale()?.Scale ?? Vector2.One;
             Vector2 skew = e.TryGetSkew()?.Skew ?? Vector2.Zero;
+            Vector2 taper = e.TryGetTaper()?.Taper ?? Vector2.Zero;
 
             // Cute tween effect when placing components, if any.
             float placedTime = e.TryGetComponent<PlacedInWorldComponent>()?.PlacedTime ?? 0;
@@ -277,6 +276,7 @@ internal class SpriteRenderDebugSystem : IMurderRenderSystem, IGuiSystem
                     Sort = ySort,
                     Scale = scale,
                     Skew = skew,
+                    Taper = taper,
                     Color = baseColor,
                     Outline = isSelected ? Color.White.FadeAlpha(0.65f) : null,
                     BlendState = blendState,
@@ -296,6 +296,7 @@ internal class SpriteRenderDebugSystem : IMurderRenderSystem, IGuiSystem
                 Rotation = rotation,
                 Scale = scale,
                 Skew = skew,
+                //Taper = taper,
                 Color = baseColor,
                 Outline = sprite?.HighlightStyle ?? OutlineStyle.None,
                 AnimInfo = animationInfo,

@@ -259,6 +259,7 @@ namespace Murder.Systems
                 offset: offset,
                 scale: scale,
                 skew: Vector2.Zero,
+                taper: Vector2.Zero,
                 rotation: rotation,
                 imageFlip: imageFlip,
                 blend: blend,

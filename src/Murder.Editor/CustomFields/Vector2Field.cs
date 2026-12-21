@@ -17,42 +17,75 @@ namespace Murder.Editor.CustomFields
             return ProcessInputImpl(member, vector2);
         }
 
-        internal static (bool modified, Vector2 result) ProcessInputImpl(EditorMember member, Vector2 vector2)
+        internal static (bool modified, Vector2 result) ProcessInputImpl(EditorMember member, Vector2 value)
         {
-            bool modified;
-
-            int availableWidth = (int)ImGui.GetContentRegionAvail().X;
-
-            ImGui.PushItemWidth(availableWidth - 92);
-            if (AttributeExtensions.TryGetAttribute(member, out SliderAttribute? slider))
+            if (member.IsReadOnly)
             {
-                modified = ImGui.SliderFloat2("", ref vector2, slider.Minimum, slider.Maximum);
+                DrawReadOnly(value);
+                return (false, value);
+            }
+
+            Vector2 original = value;
+
+            AttributeExtensions.TryGetAttribute(member, out SliderAttribute? sliderAttribute);
+            int buttonsCount = sliderAttribute != null ? 2 : 1;
+
+            const char topLeftIcon = '\uf111';
+            const char centerIcon = '';
+
+            float availableWidth = ImGui.GetContentRegionAvail().X;
+            float inputWidth = availableWidth;
+            bool inlinePresets = false;
+
+            // Measure the width of the buttons
+            var style = ImGui.GetStyle();
+
+            float buttonsWidth =
+                ImGui.CalcTextSize(topLeftIcon.ToString()).X +
+                ImGui.CalcTextSize(centerIcon.ToString()).X +
+                style.FramePadding.X * 2 * buttonsCount +
+                style.ItemSpacing.X * buttonsCount;
+
+            inlinePresets = availableWidth - buttonsWidth >= ImGui.GetFrameHeight() * 4;
+
+            if (inlinePresets)
+            {
+                inputWidth -= buttonsWidth;
+            }
+
+            ImGui.SetNextItemWidth(MathF.Max(1f, inputWidth));
+
+            if (sliderAttribute != null)
+            {
+                ImGui.SliderFloat2(
+                    "##value", ref value, sliderAttribute.Minimum, sliderAttribute.Maximum);
             }
             else
             {
-                modified = ImGui.InputFloat2("", ref vector2);
-            }
-            ImGui.PopItemWidth();
-
-            ImGui.SameLine();
-            if (ImGuiHelpers.IconButton('', "TopLeft", tooltip: "Top-left"))
-            {
-                return (true, Vector2.Zero);
+                ImGui.DragFloat2("##value", ref value, 0.1f);
             }
 
-            ImGui.SameLine();
-            if (ImGuiHelpers.IconButton('', "Center", tooltip: "Center"))
+            if (inlinePresets)
+                ImGui.SameLine();
+
+            if (ImGuiHelpers.IconButton(
+                topLeftIcon, "Zero", tooltip: "Zero"))
             {
-                return (true, Vector2.One * 0.5f);
+                value = Vector2.Zero;
             }
 
             ImGui.SameLine();
-            if (ImGuiHelpers.IconButton('', "BCenter", tooltip: "Bottom center"))
+
+            if (sliderAttribute != null)
             {
-                return (true, new Vector2(0.5f, 1));
+                if (ImGuiHelpers.IconButton(
+                    centerIcon, "Center", tooltip: "Center"))
+                {
+                    value = Calculator.Lerp(sliderAttribute.Minimum, sliderAttribute.Maximum, 0.5f) * Vector2.One;
+                }
             }
 
-            return (modified, vector2);
+            return (value != original, value);
         }
     }
 

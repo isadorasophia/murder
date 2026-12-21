@@ -1,4 +1,5 @@
 ﻿using Bang.Components;
+using Murder.Attributes;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,7 +12,7 @@ namespace Murder.Components.Graphics;
 
 public readonly struct SkewComponent : IComponent
 {
-    [Range(-1, 1)]
+    [Slider(-1, 1)]
     public readonly Vector2 Skew;
 
     public SkewComponent(float x, float y)

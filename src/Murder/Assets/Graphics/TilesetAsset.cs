@@ -51,7 +51,7 @@ namespace Murder.Assets.Graphics
 
             return tValue;
         }
-        
+
         public void CalculateAndDrawAutoTile(RenderContext render, int x, int y, bool topLeft, bool topRight, bool botLeft, bool botRight, float alpha, Color color, Microsoft.Xna.Framework.Vector3 blend)
         {
             var batch = render.GetBatch((int)TargetBatch);
@@ -126,7 +126,15 @@ namespace Murder.Assets.Graphics
 
             texture.Draw(batch, new Vector2(x - Offset.X, y - Offset.Y),
                 new Rectangle(tileX * Size.X, tileY * Size.Y, Size.X, Size.Y),
-                color * alpha, Vector2.One, Vector2.Zero, 0, Vector2.Zero, ImageFlip.None, blend, MurderBlendState.AlphaBlend, sort);
+                color: color * alpha,
+                scale: Vector2.One,
+                skew: Vector2.Zero,
+                taper: Vector2.Zero,
+                rotation: 0, offset: Vector2.Zero,
+                imageFlip: ImageFlip.None,
+                blend: blend,
+                blendState: MurderBlendState.AlphaBlend,
+                sort: sort);
         }
     }
 }

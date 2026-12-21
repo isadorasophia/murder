@@ -44,6 +44,7 @@ namespace Murder.Core.Graphics
                     color,
                     scale,
                     skew,
+                    taper: Vector2.Zero,
                     0,
                     Vector2.Zero,
                     flip,

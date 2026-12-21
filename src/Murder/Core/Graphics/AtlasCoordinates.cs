@@ -48,7 +48,13 @@ namespace Murder.Core.Graphics
         /// </summary>
         public void Draw(Batch2D spriteBatch,
             Vector2 position, Rectangle clip,
-            Color color, Vector2 scale, Vector2 skew, float rotation, Vector2 offset, ImageFlip imageFlip, Vector3 blend, MurderBlendState blendState, float sort)
+            Color color,
+            Vector2 scale,
+            Vector2 skew,
+            Vector2 taper,
+            float rotation,
+            Vector2 offset,
+            ImageFlip imageFlip, Vector3 blend, MurderBlendState blendState, float sort)
         {
             bool flipH = imageFlip == ImageFlip.Horizontal || imageFlip == ImageFlip.Both;
             bool flipV = imageFlip == ImageFlip.Vertical || imageFlip == ImageFlip.Both;
@@ -75,6 +81,7 @@ namespace Murder.Core.Graphics
                     rotation: rotation,
                     scale: scale.ToXnaVector2(),
                     skew: skew.ToXnaVector2(),
+                    taper: taper.ToXnaVector2(),
                     flip: imageFlip,
                     color: color,
                     offset: finalOffset.ToXnaVector2(),
@@ -111,6 +118,7 @@ namespace Murder.Core.Graphics
                     rotation,
                     scale.ToXnaVector2(),
                     skew.ToXnaVector2(),
+                    taper.ToXnaVector2(),
                     imageFlip,
                     color,
                     finalOffset.ToXnaVector2(),

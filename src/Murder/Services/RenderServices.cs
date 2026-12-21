@@ -196,7 +196,7 @@ public static partial class RenderServices
                     batch,
                     new Vector2(x + cutLeft, y + cutTop),
                     new Rectangle(cutLeft, cutTop, width, height),
-                    Color.White, Vector2.One, Vector2.Zero, 0, Vector2.Zero, ImageFlip.None,
+                    Color.White, Vector2.One, Vector2.Zero, Vector2.Zero, 0, Vector2.Zero, ImageFlip.None,
                     RenderServices.BLEND_NORMAL, MurderBlendState.AlphaBlend, sort);
             }
         }
@@ -220,7 +220,18 @@ public static partial class RenderServices
             for (int y = startY; y < areaBottom; y += texHeight)
             {
                 Vector2 excess = new(MathF.Max(0, x + texture.Size.X - area.Right), MathF.Max(0, y + texture.Size.Y - area.Bottom));
-                texture.Draw(batch, new Vector2(x, y), new Rectangle(Vector2.Zero, texture.Size - excess), Color.White, Vector2.One, Vector2.Zero, 0, Vector2.Zero, ImageFlip.None, RenderServices.BLEND_NORMAL, MurderBlendState.AlphaBlend, sort);
+                texture.Draw(batch,
+                    position: new Vector2(x, y),
+                    clip: new Rectangle(Vector2.Zero, texture.Size - excess),
+                    color: Color.White,
+                    scale: Vector2.One,
+                    skew: Vector2.Zero,
+                    taper: Vector2.Zero,
+                    rotation: 0, offset: Vector2.Zero,
+                    imageFlip: ImageFlip.None,
+                    blend: RenderServices.BLEND_NORMAL,
+                    blendState: MurderBlendState.AlphaBlend,
+                    sort: sort);
             }
         }
     }
@@ -248,7 +259,7 @@ public static partial class RenderServices
             return FrameInfo.Fail;
         }
 
-        return DrawSprite(spriteBatch, pos, clip, animation, asset, frame, origin, imageFlip, rotation, scale, skew, color, blend, sort);
+        return DrawSprite(spriteBatch, pos, clip, animation, asset, frame, origin, imageFlip, rotation, scale, skew, Vector2.Zero, color, blend, sort);
     }
 
     public static FrameInfo DrawSprite(
@@ -263,6 +274,7 @@ public static partial class RenderServices
         float rotation,
         Vector2 scale,
         Vector2 skew,
+        Vector2 taper,
         Color color,
         Vector3 blend,
         float sort)
@@ -285,6 +297,7 @@ public static partial class RenderServices
             offset: offset,
             scale: scale,
             skew: skew,
+            taper: taper,
             rotation: rotation,
             imageFlip: imageFlip,
             blend: blend,
@@ -607,6 +620,7 @@ public static partial class RenderServices
                 offset: offset,
                 scale: drawInfo.Scale,
                 skew: drawInfo.Skew,
+                taper: drawInfo.Taper,
                 rotation: drawInfo.Rotation,
                 imageFlip: drawInfo.ImageFlip,
                 blend: wash ? BLEND_WASH : drawInfo.GetBlendMode(),
@@ -686,6 +700,7 @@ public static partial class RenderServices
                 offset: offset,
                 scale: drawInfo.Scale,
                 skew: drawInfo.Skew,
+                taper: drawInfo.Taper,
                 rotation: drawInfo.Rotation,
                 imageFlip: drawInfo.ImageFlip,
                 blend: wash ? BLEND_WASH : drawInfo.GetBlendMode(),
@@ -835,6 +850,7 @@ public static partial class RenderServices
             rotation: drawInfo.Rotation,
             scale: rectangle.Size.ToXnaVector2(),
             skew: Microsoft.Xna.Framework.Vector2.Zero,
+            taper: drawInfo.Taper.ToXnaVector2(),
             flip: ImageFlip.None,
             color: drawInfo.Color,
             offset: Microsoft.Xna.Framework.Vector2.Zero,
@@ -905,6 +921,16 @@ public static partial class RenderServices
 
         DrawLine(spriteBatch, point1, distance, angle, color, thickness, sort);
     }
+
+    public static void DrawLine(this Batch2D spriteBatch, Vector2 point1, Vector2 point2, Color color, float thicknessStart, float thicknessEnd, float sort = 1f)
+    {
+        // calculate the distance between the two vectors
+        float distance = Vector2.Distance(point1, point2);
+        // calculate the angle between the two vectors
+        float angle = (float)Math.Atan2(point2.Y - point1.Y, point2.X - point1.X);
+        DrawLine(spriteBatch, point1, distance, angle, color, thicknessStart, thicknessEnd, sort);
+    }
+
     public static void DrawLineShort(this Batch2D spriteBatch, Vector2 point1, Vector2 point2, Color color, float thickness, float sort = 1f)
     {
         // calculate the distance between the two vectors
@@ -919,6 +945,25 @@ public static partial class RenderServices
     public static void DrawLine(this Batch2D spriteBatch, Vector2 point, float length, float angle, Color color, float sort = 1f) =>
         DrawLine(spriteBatch, point, length, angle, color, 1f, sort);
 
+    public static void DrawLine(this Batch2D spriteBatch, Vector2 point, float length, float angle, Color color, float thicknessStart, float thicknessEnd, float sort = 1f)
+    {
+        float ratio = thicknessEnd / thicknessStart;
+        spriteBatch.Draw(SharedResources.GetOrCreatePixel(),
+                         point.ToXnaVector2(),
+                         Microsoft.Xna.Framework.Vector2.One,
+                         default,
+                         sort,
+                         angle,
+                         new Microsoft.Xna.Framework.Vector2(length + 0.75f, (thicknessStart + thicknessEnd) / 2f),
+                         Microsoft.Xna.Framework.Vector2.Zero,
+                         new Microsoft.Xna.Framework.Vector2(ratio, 0),
+                         ImageFlip.None,
+                         color,
+                         new Microsoft.Xna.Framework.Vector2(0, 0.5f),
+                         BLEND_NORMAL,
+                         MurderBlendState.AlphaBlend
+                         );
+    }
 
     public static void DrawLine(this Batch2D spriteBatch, Vector2 point, float length, float angle, Color color, float thickness, float sort = 1f)
     {

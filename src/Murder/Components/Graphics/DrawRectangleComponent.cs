@@ -1,6 +1,8 @@
 ﻿using Bang.Components;
+using Murder.Attributes;
 using Murder.Core.Graphics;
 using Murder.Utilities.Attributes;
+using System.Numerics;
 
 namespace Murder.Components
 {
@@ -11,6 +13,8 @@ namespace Murder.Components
 
         public readonly bool Fill = false;
         public readonly int LineWidth = 1;
+        [Slider(-1, 1)]
+        public readonly Vector2 Taper = Vector2.Zero;
 
         [PaletteColor]
         public readonly Color Color = Color.Black;
