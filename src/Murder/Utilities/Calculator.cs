@@ -798,43 +798,74 @@ namespace Murder.Utilities
 
         #region random
 
-        // Generates a deterministic Vector2 within a circle based on a seed.
-        public static Vector2 DeterministicVector2InACircle(int seed, float radius)
+        private const uint GoldenRatio = 0x9E3779B9u;
+        private const int SecondarySeed = 0x51ED270B;
+
+        /// <summary>
+        /// Low-bias 32-bit integer hash by Chris Wellons.
+        /// https://github.com/skeeto/hash-prospector
+        /// </summary>
+        public static uint Hash32(uint x)
         {
-            float angle = DeterministicFloat(seed, 0, 2 * MathF.PI); // Angle in radians
-            float length = MathF.Sqrt(DeterministicFloat(seed * 0x1a874b9d, 0, 1)) * radius; // Square root for uniform distribution
+            x ^= x >> 16;
+            x *= 0x7FEB352Du;
+            x ^= x >> 15;
+            x *= 0x846CA68Bu;
+            x ^= x >> 16;
 
-            float x = length * MathF.Cos(angle);
-            float y = length * MathF.Sin(angle);
-
-            return new Vector2(x, y);
-        }
-
-        // Generates a deterministic Vector2 based on a seed.
-        public static Vector2 DeterministicVector2(int seed, float radius)
-        {
-            float offsetX = (((seed * 0x8da6b343) & 0xFFFF) / (float)0xFFFF) - 0.5f;
-            float offsetY = (((seed * 0xd8163841) & 0xFFFF) / (float)0xFFFF) - 0.5f;
-            return new Vector2(offsetX, offsetY) * radius;
+            return x;
         }
 
         // Generates a deterministic float in the range [min, max) based on a seed.
-        public static float DeterministicFloat(int seed, float min = 0.0f, float max = 1.0f)
+        public static float DeterministicFloat(int seed)
         {
-            float normalized = (((seed * 0x8da6b343) & 0xFFFF) / (float)0xFFFF);
-            return min + (max - min) * normalized;
+            uint hash = Hash32((uint)seed + GoldenRatio);
+
+            return (hash >> 8) * (1f / 16777216f);
         }
 
-        // Generates a deterministic int in the range [min, max) based on a seed.
+        /// <summary>
+        /// Returns a deterministic integer in [min, max).
+        /// Returns min when both bounds are equal.
+        /// </summary>
         public static int DeterministicInt(int seed, int min, int max)
         {
-            // Use a large prime number to mix the seed a bit
-            int hash = (int)(seed * 0x8da6b343);
-            int range = max - min;
-            if (range < 0) throw new ArgumentOutOfRangeException("max must be greater than min.");
+            if (max < min)
+            {
+                throw new ArgumentOutOfRangeException(nameof(max));
+            }
 
-            // Simple modulo might introduce some bias, but for game purposes, it might be sufficiently random.
-            return min + (Math.Abs(hash) % range);
+            uint hash = Hash32((uint)seed + GoldenRatio);
+            uint range = (uint)((long)max - min);
+
+            return (int)(min + (long)(((ulong)hash * range) >> 32));
+        }
+
+
+        /// <summary>
+        /// Returns a deterministic point inside a centered square.
+        /// Preserves the original half-size behavior.
+        /// </summary>
+        public static Vector2 DeterministicVector2(int seed)
+        {
+            return new Vector2(
+                DeterministicFloat(seed) - 0.5f,
+                DeterministicFloat(seed ^ SecondarySeed) - 0.5f
+            );
+        }
+
+        /// <summary>
+        /// Returns a deterministic point sampled uniformly
+        /// across the area of a circle.
+        /// </summary>
+        public static Vector2 DeterministicVector2InACircle(int seed)
+        {
+            float angle = DeterministicFloat(seed) * MathF.Tau;
+            float length = MathF.Sqrt(DeterministicFloat(seed ^ SecondarySeed));
+
+            var (sin, cos) = MathF.SinCos(angle);
+
+            return new Vector2(cos, sin) * length;
         }
 
         public static Vector2 RandomPointInCircleEdge()
@@ -854,8 +885,12 @@ namespace Murder.Utilities
 
         public static Vector2 RandomPointInsideCircle()
         {
-            var angle = Random.Shared.NextDouble() * Math.PI * 2;
-            var radius = Math.Sqrt(Random.Shared.NextDouble());
+            return RandomPointInsideCircle(Random.Shared);
+        }
+        public static Vector2 RandomPointInsideCircle(this Random random)
+        {
+            var angle = random.NextDouble() * Math.PI * 2;
+            var radius = Math.Sqrt(random.NextDouble());
             var x = radius * Math.Cos(angle);
             var y = radius * Math.Sin(angle);
             return new Vector2((float)x, (float)y);

@@ -947,22 +947,33 @@ public static partial class RenderServices
 
     public static void DrawLine(this Batch2D spriteBatch, Vector2 point, float length, float angle, Color color, float thicknessStart, float thicknessEnd, float sort = 1f)
     {
-        float ratio = thicknessEnd / thicknessStart;
-        spriteBatch.Draw(SharedResources.GetOrCreatePixel(),
-                         point.ToXnaVector2(),
-                         Microsoft.Xna.Framework.Vector2.One,
-                         default,
-                         sort,
-                         angle,
-                         new Microsoft.Xna.Framework.Vector2(length + 0.75f, (thicknessStart + thicknessEnd) / 2f),
-                         Microsoft.Xna.Framework.Vector2.Zero,
-                         new Microsoft.Xna.Framework.Vector2(ratio, 0),
-                         ImageFlip.None,
-                         color,
-                         new Microsoft.Xna.Framework.Vector2(0, 0.5f),
-                         BLEND_NORMAL,
-                         MurderBlendState.AlphaBlend
-                         );
+        float totalThickness = thicknessStart + thicknessEnd;
+
+        if (totalThickness <= 0f)
+        {
+            // Nothing to draw
+            return;
+        }
+
+        float thickness = totalThickness * 0.5f;
+        float taper = (thicknessStart - thicknessEnd) / totalThickness;
+
+        spriteBatch.Draw(
+            SharedResources.GetOrCreatePixel(),
+            point.ToXnaVector2(),
+            Microsoft.Xna.Framework.Vector2.One,
+            default,
+            sort,
+            angle,
+            new Microsoft.Xna.Framework.Vector2(length + 0.75f, thickness),
+            Microsoft.Xna.Framework.Vector2.Zero,
+            new Microsoft.Xna.Framework.Vector2(0f, taper),
+            ImageFlip.None,
+            color,
+            new Microsoft.Xna.Framework.Vector2(0f, 0.5f),
+            BLEND_NORMAL,
+            MurderBlendState.AlphaBlend
+        );
     }
 
     public static void DrawLine(this Batch2D spriteBatch, Vector2 point, float length, float angle, Color color, float thickness, float sort = 1f)
