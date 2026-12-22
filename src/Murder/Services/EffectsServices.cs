@@ -19,12 +19,16 @@ namespace Murder.Services
         public static Entity CreateQuickSprite(World world, QuickSpriteInfo info, Entity? parent = null, bool destroyAfter = true)
         {
             Entity e = world.AddEntity(
-                new SpriteComponent(info.Sprite, Vector2.Zero, info.Animations, info.YSortOffset, false, OutlineStyle.None, info.TargetSpriteBatch),
-                new PositionComponent(info.Offset),
+                new SpriteComponent(info.Sprite, Vector2.Zero, info.Animations, info.YSortOffset, info.Rotation != 0, OutlineStyle.None, info.TargetSpriteBatch),
+                new PositionComponent(info.Position),
                 new DoNotPersistEntityOnSaveComponent(),
                 new FlipSpriteComponent(info.Flip),
                 new TintComponent(info.Tint)
             );
+            if (info.Rotation != 0)
+            {
+                e.SetRotation(info.Rotation);
+            }
 
             if (destroyAfter)
             {
