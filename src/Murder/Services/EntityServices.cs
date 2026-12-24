@@ -63,6 +63,12 @@ public static class EntityServices
         return TurnFaceTowardsAfter(entity, targetDirection, duration, delay: 0);
     }
 
+    public static bool TurnFaceTowardsAfter(this Entity entity, Entity to, float duration, float delay)
+    {
+        Direction targetFacing = DirectionHelper.LookAtEntity(entity, to);
+        return TurnFaceTowardsAfter(entity, targetFacing, duration, delay);
+    }
+
     public static bool TurnFaceTowardsAfter(this Entity entity, Direction targetDirection, float duration, float delay)
     {
         Direction currentFacing = entity.TryGetFacing()?.Direction ?? Direction.Up;
