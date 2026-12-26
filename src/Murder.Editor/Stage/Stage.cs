@@ -132,16 +132,19 @@ namespace Murder.Editor.Stages
             }
 
             // we're constantly mistyping and messing this up, so i'll disable for now.
-            //if (Game.Input.Shortcut(Microsoft.Xna.Framework.Input.Keys.D1))
-            //{
-            //    EditorHook.StageSettings |= StageSetting.ShowSprite;
-            //    EditorHook.StageSettings &= ~StageSetting.ShowCollider;
-            //}
-            //if (Game.Input.Shortcut(Microsoft.Xna.Framework.Input.Keys.D2))
-            //{
-            //    EditorHook.StageSettings |= StageSetting.ShowCollider;
-            //    EditorHook.StageSettings &= ~StageSetting.ShowSprite;
-            //}
+            if (!ImGui.IsAnyItemActive())
+            {
+                if (Game.Input.Shortcut(Microsoft.Xna.Framework.Input.Keys.D1))
+                {
+                    EditorHook.StageSettings |= StageSetting.ShowSprite;
+                    EditorHook.StageSettings &= ~StageSetting.ShowCollider;
+                }
+                if (Game.Input.Shortcut(Microsoft.Xna.Framework.Input.Keys.D2))
+                {
+                    EditorHook.StageSettings |= StageSetting.ShowCollider;
+                    EditorHook.StageSettings &= ~StageSetting.ShowSprite;
+                }
+            }
         }
 
         public void Draw(Rectangle? rectToDrawStage = null)
