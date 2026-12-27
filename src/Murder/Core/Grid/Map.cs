@@ -195,7 +195,7 @@ namespace Murder.Core
 
         public void SetOccupiedAsStatic(int x, int y, int layer, bool @override = false)
         {
-            if (x < 0 || y < 0 || x > Width || y > Height)
+            if (x < 0 || y < 0 || x >= Width || y >= Height)
             {
                 return;
             }

@@ -3,6 +3,7 @@ using Bang.Entities;
 using Murder.Attributes;
 using Murder.Core.Geometry;
 using Murder.Utilities.Attributes;
+using System.Numerics;
 using System.Text.Json.Serialization;
 
 namespace Murder.Components;
@@ -28,7 +29,7 @@ public readonly struct CameraFollowComponent : IComponent
     public readonly Entity? SecondaryTarget;
 
     [JsonIgnore]
-    public readonly Point? TargetPosition;
+    public readonly Vector2? TargetPosition;
 
     /// <summary>
     /// Force to centralize the camera without a dead zone.
@@ -57,7 +58,7 @@ public readonly struct CameraFollowComponent : IComponent
         Style = style;
     }
 
-    public CameraFollowComponent(Point targetPosition)
+    public CameraFollowComponent(Vector2 targetPosition)
     {
         Enabled = true;
         Style = CameraStyle.Center;
