@@ -525,7 +525,7 @@ public static class PhysicsServices
                 {
                     if (world.TryGetEntity(other.EntityId) is Entity otherEntity)
                     {
-                        if (!otherEntity.IsActive || !otherEntity.IsDestroyed)
+                        if (!otherEntity.IsActive)
                         {
                             continue;
                         }
