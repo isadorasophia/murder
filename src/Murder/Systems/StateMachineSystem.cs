@@ -46,7 +46,7 @@ namespace Murder.Systems
 
                 if (Game.Instance.IsSkippingDeltaTimeOnUpdate)
                 {
-                    deltaTime = 100;
+                    deltaTime = Game.FixedDeltaTime;
                 }
 
                 routine.Tick(deltaTime);
