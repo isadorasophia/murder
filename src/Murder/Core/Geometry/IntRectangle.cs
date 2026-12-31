@@ -94,7 +94,10 @@ namespace Murder.Core.Geometry
             Width = width;
             Height = height;
         }
-
+        public IntRectangle AddPadding(float amount)
+        {
+            return new Rectangle(X - amount, Y - amount, Width + amount * 2, Height + amount * 2);
+        }
         public IntRectangle AddPadding(float left, float top, float right, float bottom)
         {
             return new Rectangle(X - left, Y - top, Width + left + right, Height + top + bottom);
