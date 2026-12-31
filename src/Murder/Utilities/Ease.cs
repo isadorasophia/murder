@@ -534,4 +534,43 @@ public static partial class Ease
             return 1f - Evaluate(releaseT, releaseEase);
         }
     }
+
+    /// <summary>
+    /// A smooth increasing noisy easing curve.
+    /// </summary>
+    public static float Noise(float t, float intensity, int seed, int segments = 8)
+    {
+        segments = Math.Max(1, segments);
+
+        if (t == 0f || t == 1f || intensity == 0f)
+            return t;
+
+        float delta = t * segments;
+        float accumulated = 0f;
+        float total = 0f;
+
+        float previous = SampleSpeed(seed);
+
+        for (int i = 0; i < segments; i++)
+        {
+            float next = SampleSpeed(seed + (i + 1) * 7919);
+            float f = Calculator.Clamp01(delta - i);
+            float integral = f * f * f * (1f - 0.5f * f);
+
+            accumulated += previous * f + (next - previous) * integral;
+            total += (previous + next) * 0.5f;
+
+            previous = next;
+        }
+
+        return Calculator.Clamp01(Calculator.Lerp(t, accumulated / total, intensity));
+    }
+
+    private static float SampleSpeed(int seed)
+    {
+        float r = Calculator.DeterministicFloat(seed);
+
+        // Bias towards slower speeds, with occasional bursts.
+        return 0.01f + r * r * r;
+    }
 }
