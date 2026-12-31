@@ -64,7 +64,7 @@ namespace Murder.Editor.Services
                 case FactKind.String:
                 case FactKind.Enum:
                 case FactKind.Any:
-                    return [CriterionKind.Is];
+                    return [CriterionKind.Is, CriterionKind.Different];
             }
 
             return [];
